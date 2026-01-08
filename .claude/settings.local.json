@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create next-app@latest:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run dev)",
+      "Bash(cat:*)",
+      "Bash(timeout:*)",
+      "Bash(if:*)",
+      "Bash(then echo \"依赖已安装\")",
+      "Bash(else:*)",
+      "Bash(fi:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
