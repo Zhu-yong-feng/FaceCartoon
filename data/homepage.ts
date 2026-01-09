@@ -7,7 +7,7 @@ export const showcases: Showcase[] = [
     category: "Social Media",
     description: "Created a superhero version of his dad for Father's Day",
     likes: "2.4K",
-    image: "🦸",
+    image: "/showcase/super-hero-dad.jpg",
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ export const showcases: Showcase[] = [
     category: "Gaming",
     description: "Personal anime-style avatar for Twitch streaming",
     likes: "5.1K",
-    image: "🎮",
+    image: "/showcase/anime-avatar.jpg",
   },
   {
     id: 3,
@@ -23,7 +23,7 @@ export const showcases: Showcase[] = [
     category: "Entertainment",
     description: "Viral TikTok dance video with custom character",
     likes: "12.8K",
-    image: "💃",
+    image: "/showcase/dance-challenge.jpg",
   },
   {
     id: 4,
@@ -31,7 +31,7 @@ export const showcases: Showcase[] = [
     category: "Business",
     description: "Animated mascot for small business promotion",
     likes: "890",
-    image: "🏪",
+    image: "/showcase/brand-mascot.jpg",
   },
   {
     id: 5,
@@ -39,7 +39,7 @@ export const showcases: Showcase[] = [
     category: "Personal",
     description: "Cute cartoon couple for wedding invitations",
     likes: "3.2K",
-    image: "💒",
+    image: "/showcase/wedding-invite.jpg",
   },
   {
     id: 6,
@@ -47,7 +47,7 @@ export const showcases: Showcase[] = [
     category: "Creative",
     description: "Animated music video with custom characters",
     likes: "7.6K",
-    image: "🎵",
+    image: "/showcase/music-video.jpg",
   },
 ];
 

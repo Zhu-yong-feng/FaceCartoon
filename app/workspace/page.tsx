@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar";
 import { PageHeader } from "@/components/shared/page-header";
@@ -8,6 +9,7 @@ import { Upload, Sparkles, Play, Download } from "lucide-react";
 import { bodyTemplates, accessories, bodyColors } from "@/data/gallery";
 
 export default function WorkspacePage() {
+  const router = useRouter();
   const [selectedTemplate, setSelectedTemplate] = useState<string>("");
   const [aiPrompt, setAiPrompt] = useState<string>("");
   const [adjustments, setAdjustments] = useState({
@@ -35,6 +37,35 @@ export default function WorkspacePage() {
     setAdjustments((prev) => ({ ...prev, [key]: value }));
   };
 
+  const handleExport = () => {
+    // TODO: Implement export functionality
+    console.log("Export clicked", {
+      template: selectedTemplate,
+      adjustments,
+      accessories: selectedAccessories,
+      color: selectedColor,
+    });
+    alert("Export functionality coming soon!");
+  };
+
+  const handleGenerateVideo = () => {
+    // TODO: Implement video generation
+    console.log("Generate video clicked");
+    alert("Video generation functionality coming soon!");
+  };
+
+  const handleAiGenerate = () => {
+    // TODO: Implement AI generation
+    console.log("AI generate clicked", { prompt: aiPrompt });
+    alert("AI generation functionality coming soon!");
+  };
+
+  const handleFileUpload = () => {
+    // TODO: Implement file upload
+    console.log("File upload clicked");
+    alert("File upload functionality coming soon!");
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -48,6 +79,7 @@ export default function WorkspacePage() {
               variant="outline"
               size="sm"
               className="border-muted-foreground/20"
+              onClick={handleExport}
               aria-label="Export your creation"
             >
               <Download className="mr-2 h-4 w-4" />
@@ -57,6 +89,7 @@ export default function WorkspacePage() {
               variant="outline"
               size="sm"
               className="border-primary/50 text-primary hover:bg-primary/10"
+              onClick={handleGenerateVideo}
               aria-label="Generate video from your character"
             >
               <Play className="mr-2 h-4 w-4" />
@@ -120,7 +153,11 @@ export default function WorkspacePage() {
                 <span id="ai-prompt-description" className="sr-only">
                   Enter a detailed description of the cartoon body you want to generate
                 </span>
-                <Button className="w-full" variant="outline">
+                <Button
+                  className="w-full"
+                  variant="outline"
+                  onClick={handleAiGenerate}
+                >
                   <Sparkles className="mr-2 h-4 w-4" />
                   Generate with AI
                 </Button>
@@ -144,7 +181,7 @@ export default function WorkspacePage() {
                   JPG, PNG, WEBP • Max 10MB
                 </p>
               </div>
-              <Button>
+              <Button onClick={handleFileUpload}>
                 <Upload className="mr-2 h-4 w-4" />
                 Choose File
               </Button>

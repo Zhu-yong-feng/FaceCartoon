@@ -44,10 +44,12 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center space-x-4">
-          <Button variant="ghost" size="sm">
-            Sign In
+          <Button variant="ghost" size="sm" asChild>
+            <Link href="/auth/signin">Sign In</Link>
           </Button>
-          <Button size="sm">Get Started</Button>
+          <Button size="sm" asChild>
+            <Link href="/workspace">Get Started</Link>
+          </Button>
         </div>
       </div>
     </nav>

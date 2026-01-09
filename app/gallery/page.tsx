@@ -1,4 +1,7 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/layout/footer";
 import { PageHeader } from "@/components/shared/page-header";
@@ -6,6 +9,46 @@ import { mockCharacters, mockVideos } from "@/data/gallery";
 import { Sparkles, Trash2, Download, Heart, Play } from "lucide-react";
 
 export default function GalleryPage() {
+  const handleLike = (characterName: string) => {
+    // TODO: Implement like functionality
+    console.log("Like clicked:", characterName);
+    alert(`Liked ${characterName}!`);
+  };
+
+  const handleDownloadCharacter = (characterName: string) => {
+    // TODO: Implement download functionality
+    console.log("Download character clicked:", characterName);
+    alert(`Downloading ${characterName}...`);
+  };
+
+  const handleEditCharacter = (characterId: number) => {
+    // TODO: Implement edit functionality - navigate to workspace with character data
+    console.log("Edit character clicked:", characterId);
+    alert(`Edit functionality for character #${characterId} coming soon!`);
+  };
+
+  const handleDeleteCharacter = (characterId: number, characterName: string) => {
+    // TODO: Implement delete functionality with confirmation
+    console.log("Delete character clicked:", characterId, characterName);
+    if (confirm(`Are you sure you want to delete ${characterName}?`)) {
+      alert(`Deleted ${characterName}!`);
+    }
+  };
+
+  const handleDownloadVideo = (videoId: number, videoName: string) => {
+    // TODO: Implement video download functionality
+    console.log("Download video clicked:", videoId, videoName);
+    alert(`Downloading ${videoName}...`);
+  };
+
+  const handleDeleteVideo = (videoId: number, videoName: string) => {
+    // TODO: Implement video delete functionality with confirmation
+    console.log("Delete video clicked:", videoId, videoName);
+    if (confirm(`Are you sure you want to delete ${videoName}?`)) {
+      alert(`Deleted ${videoName}!`);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -17,9 +60,12 @@ export default function GalleryPage() {
             variant="outline"
             size="sm"
             className="border-primary/50 text-primary hover:bg-primary/10"
+            asChild
           >
-            <Sparkles className="mr-2 h-4 w-4" />
-            Create New
+            <Link href="/workspace">
+              <Sparkles className="mr-2 h-4 w-4" />
+              Create New
+            </Link>
           </Button>
         }
       />
@@ -49,6 +95,7 @@ export default function GalleryPage() {
                       className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
                       title="Like"
                       aria-label={`Like ${character.name}`}
+                      onClick={() => handleLike(character.name)}
                     >
                       <Heart className="h-5 w-5 text-white" />
                     </button>
@@ -56,6 +103,7 @@ export default function GalleryPage() {
                       className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
                       title="Download"
                       aria-label={`Download ${character.name}`}
+                      onClick={() => handleDownloadCharacter(character.name)}
                     >
                       <Download className="h-5 w-5 text-white" />
                     </button>
@@ -68,7 +116,12 @@ export default function GalleryPage() {
                     <span>{character.createdAt}</span>
                   </div>
                   <div className="flex gap-2">
-                    <Button size="sm" variant="outline" className="flex-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="flex-1"
+                      onClick={() => handleEditCharacter(character.id)}
+                    >
                       Edit
                     </Button>
                     <Button
@@ -76,6 +129,9 @@ export default function GalleryPage() {
                       variant="ghost"
                       className="text-destructive hover:text-destructive"
                       aria-label={`Delete ${character.name}`}
+                      onClick={() =>
+                        handleDeleteCharacter(character.id, character.name)
+                      }
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -85,7 +141,7 @@ export default function GalleryPage() {
             ))}
 
             {/* Create New Card */}
-            <a
+            <Link
               href="/workspace"
               className="rounded-xl border-2 border-dashed border-muted-foreground/25 hover:border-primary/50 transition-colors flex items-center justify-center aspect-square bg-muted/30"
             >
@@ -93,7 +149,7 @@ export default function GalleryPage() {
                 <Sparkles className="h-12 w-12" />
                 <span className="font-medium">Create New</span>
               </button>
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -131,7 +187,12 @@ export default function GalleryPage() {
                     <span>{video.createdAt}</span>
                   </div>
                   <div className="flex gap-2">
-                    <Button size="sm" variant="outline" className="flex-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="flex-1"
+                      onClick={() => handleDownloadVideo(video.id, video.name)}
+                    >
                       <Download className="mr-2 h-4 w-4" />
                       Download
                     </Button>
@@ -140,6 +201,7 @@ export default function GalleryPage() {
                       variant="ghost"
                       className="text-destructive hover:text-destructive"
                       aria-label={`Delete ${video.name}`}
+                      onClick={() => handleDeleteVideo(video.id, video.name)}
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>

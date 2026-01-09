@@ -11,7 +11,14 @@
       "Bash(else:*)",
       "Bash(fi:*)",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(npm run lint)",
+      "Bash(npm run build:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "mcp__firecrawl__firecrawl_search",
+      "Bash(curl:*)",
+      "Bash(npm uninstall:*)"
     ]
   }
 }

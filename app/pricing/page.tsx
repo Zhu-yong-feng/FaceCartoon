@@ -1,4 +1,7 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -7,6 +10,24 @@ import { pricingPlans, pricingFAQs } from "@/data/pricing";
 import { Check } from "lucide-react";
 
 export default function PricingPage() {
+  const handleGetStarted = (planName: string) => {
+    // TODO: Implement pricing plan selection
+    console.log("Get started clicked for plan:", planName);
+    alert(`You selected ${planName} plan! Redirecting to signup...`);
+  };
+
+  const handleContactSales = () => {
+    // TODO: Implement contact sales functionality
+    console.log("Contact sales clicked");
+    alert("Contact sales functionality coming soon!");
+  };
+
+  const handleContactSupport = () => {
+    // TODO: Implement contact support functionality
+    console.log("Contact support clicked");
+    alert("Contact support functionality coming soon!");
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -63,13 +84,25 @@ export default function PricingPage() {
                 ))}
               </ul>
 
-              <Button
-                className="w-full"
-                variant={plan.highlighted ? "default" : "outline"}
-                size="lg"
-              >
-                {plan.cta}
-              </Button>
+              {plan.cta === "Contact Sales" ? (
+                <Button
+                  className="w-full"
+                  variant={plan.highlighted ? "default" : "outline"}
+                  size="lg"
+                  onClick={handleContactSales}
+                >
+                  {plan.cta}
+                </Button>
+              ) : (
+                <Button
+                  className="w-full"
+                  variant={plan.highlighted ? "default" : "outline"}
+                  size="lg"
+                  onClick={() => handleGetStarted(plan.name)}
+                >
+                  {plan.cta}
+                </Button>
+              )}
             </article>
           ))}
         </div>
