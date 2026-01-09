@@ -1,40 +1,28 @@
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/layout/footer";
+import { PageHeader } from "@/components/shared/page-header";
+import { mockCharacters, mockVideos } from "@/data/gallery";
 import { Sparkles, Trash2, Download, Heart, Play } from "lucide-react";
-
-// Mock data for demonstration
-const mockCharacters = [
-  { id: 1, name: "Super Hero Me", template: "Superhero", createdAt: "2025-01-07" },
-  { id: 2, name: "Anime Style", template: "Anime Girl", createdAt: "2025-01-06" },
-  { id: 3, name: "Robot Avatar", template: "Robot", createdAt: "2025-01-05" },
-];
-
-const mockVideos = [
-  { id: 1, name: "Dance Video", characterId: 1, duration: "5s", createdAt: "2025-01-07" },
-  { id: 2, name: "Jumping Animation", characterId: 2, duration: "3s", createdAt: "2025-01-06" },
-];
 
 export default function GalleryPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      {/* Header */}
-      <header className="bg-muted/30 pt-10 pb-6">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">My Gallery</h1>
-              <p className="text-sm text-muted-foreground mt-1">
-                Your characters and videos
-              </p>
-            </div>
-            <Button variant="outline" size="sm" className="border-primary/50 text-primary hover:bg-primary/10">
-              <Sparkles className="mr-2 h-4 w-4" />
-              Create New
-            </Button>
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        title="My Gallery"
+        description="Your characters and videos"
+        actions={
+          <Button
+            variant="outline"
+            size="sm"
+            className="border-primary/50 text-primary hover:bg-primary/10"
+          >
+            <Sparkles className="mr-2 h-4 w-4" />
+            Create New
+          </Button>
+        }
+      />
 
       <div className="container mx-auto px-4 py-8">
         {/* Characters Section */}
@@ -50,7 +38,7 @@ export default function GalleryPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
             {mockCharacters.map((character) => (
-              <div
+              <article
                 key={character.id}
                 className="group rounded-xl border bg-card overflow-hidden hover:shadow-lg transition-shadow"
               >
@@ -60,12 +48,14 @@ export default function GalleryPage() {
                     <button
                       className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
                       title="Like"
+                      aria-label={`Like ${character.name}`}
                     >
                       <Heart className="h-5 w-5 text-white" />
                     </button>
                     <button
                       className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
                       title="Download"
+                      aria-label={`Download ${character.name}`}
                     >
                       <Download className="h-5 w-5 text-white" />
                     </button>
@@ -85,21 +75,25 @@ export default function GalleryPage() {
                       size="sm"
                       variant="ghost"
                       className="text-destructive hover:text-destructive"
+                      aria-label={`Delete ${character.name}`}
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
 
             {/* Create New Card */}
-            <div className="rounded-xl border-2 border-dashed border-muted-foreground/25 hover:border-primary/50 transition-colors flex items-center justify-center aspect-square bg-muted/30">
+            <a
+              href="/workspace"
+              className="rounded-xl border-2 border-dashed border-muted-foreground/25 hover:border-primary/50 transition-colors flex items-center justify-center aspect-square bg-muted/30"
+            >
               <button className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                 <Sparkles className="h-12 w-12" />
                 <span className="font-medium">Create New</span>
               </button>
-            </div>
+            </a>
           </div>
         </section>
 
@@ -116,7 +110,7 @@ export default function GalleryPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {mockVideos.map((video) => (
-              <div
+              <article
                 key={video.id}
                 className="group rounded-xl border bg-card overflow-hidden hover:shadow-lg transition-shadow"
               >
@@ -145,12 +139,13 @@ export default function GalleryPage() {
                       size="sm"
                       variant="ghost"
                       className="text-destructive hover:text-destructive"
+                      aria-label={`Delete ${video.name}`}
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
 
             {/* Empty state */}
@@ -164,6 +159,8 @@ export default function GalleryPage() {
           </div>
         </section>
       </div>
+
+      <Footer />
     </div>
   );
 }

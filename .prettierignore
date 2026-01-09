@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+dist
+build
+coverage
+.turbo
+.vercel
+.netlify
+*.min.js
+*.min.css
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+public
