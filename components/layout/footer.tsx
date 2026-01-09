@@ -1,7 +1,54 @@
 "use client";
 
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import {
+  Twitter,
+  Facebook,
+  Instagram,
+  Youtube,
+  Linkedin,
+  Music,
+} from "lucide-react";
+import { Logo } from "@/components/brand/logo";
+
+const socialLinksData = [
+  {
+    name: "Twitter",
+    url: "https://twitter.com/FaceCartoon",
+    icon: Twitter,
+    ariaLabel: "Follow us on Twitter",
+  },
+  {
+    name: "Facebook",
+    url: "https://facebook.com/FaceCartoon",
+    icon: Facebook,
+    ariaLabel: "Like us on Facebook",
+  },
+  {
+    name: "Instagram",
+    url: "https://instagram.com/FaceCartoon",
+    icon: Instagram,
+    ariaLabel: "Follow us on Instagram",
+  },
+  {
+    name: "YouTube",
+    url: "https://youtube.com/@FaceCartoon",
+    icon: Youtube,
+    ariaLabel: "Subscribe to our YouTube channel",
+  },
+  {
+    name: "LinkedIn",
+    url: "https://linkedin.com/company/FaceCartoon",
+    icon: Linkedin,
+    ariaLabel: "Connect with us on LinkedIn",
+  },
+  {
+    name: "TikTok",
+    url: "https://tiktok.com/@FaceCartoon",
+    icon: Music,
+    ariaLabel: "Follow us on TikTok",
+  },
+];
 
 export function Footer() {
   const handleComingSoon = (linkName: string) => {
@@ -15,8 +62,7 @@ export function Footer() {
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
-              <Sparkles className="h-6 w-6 text-primary" />
-              <span className="text-xl font-bold">FaceCartoon</span>
+              <Logo iconSize={28} textClassName="text-xl" />
             </div>
             <p className="text-sm text-muted-foreground">
               Transform your photos into cartoon characters with AI.
@@ -138,8 +184,30 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; 2025 FaceCartoon. All rights reserved.</p>
+        {/* Social Media Icons */}
+        <div className="border-t pt-8">
+          <div className="flex flex-col items-center space-y-4">
+            <div className="flex items-center justify-center gap-4">
+              {socialLinksData.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-background border border-muted-foreground/20 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary hover:bg-primary/10 transition-all hover:scale-110"
+                    aria-label={social.ariaLabel}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </a>
+                );
+              })}
+            </div>
+            <p className="text-center text-sm text-muted-foreground">
+              &copy; 2025 FaceCartoon. All rights reserved.
+            </p>
+          </div>
         </div>
       </div>
     </footer>
